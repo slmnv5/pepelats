@@ -4,8 +4,8 @@ os=$(uname -s)
 echo "$os"
 
 # Kill any OTHER running loop.sh instances (without killing this script $$)
-for pid in $(pgrep -f "loop\.sh"); do
-  if [ "$pid" != "$$" ] && [ "$pid" != "$PPID" ]; then
+for pid in $(pgrep -f "loop.sh"); do
+  if [ "$pid" != "$$" ]; then
     kill -9 "$pid" 2>/dev/null
   fi
 done
@@ -53,7 +53,7 @@ if [[ "$*" == *--no-log* ]]; then LOG=""; fi
 # disable under voltage error on screen
 # sudo dmesg -D
 stty -echo
-[[ "$os" == Linux* ]] && setfont Uni1-VGA32x16 2>/dev/null
+setfont Uni1-VGA32x16 2>/dev/null
 
 while true; do
   echo "=============== $(date)" >> log.txt
@@ -66,4 +66,4 @@ while true; do
 done
 
 stty echo
-[[ "$os" == Linux* ]] && setfont Uni1-VGA32x16 2>/dev/null
+#setfont Uni1-VGA32x16 2>/dev/null
