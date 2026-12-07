@@ -4,7 +4,7 @@
 ## Main Web page
 
 This starting page is available only if looper uses Web. When looper uses screen this page is not available. All other screenshots look similar on Web pages and on screen / terminal.
-![](./img/main.png)
+![](img/main.png)
 
 ## **Play menu, section for parts**
 
@@ -18,7 +18,7 @@ Yellow color shows the **next part that will **become **current part** when **cu
 
 On top the **progress bar** shows two markers – inverse color for **base loop** position and solid block ▒ the **longest loop** position.
 
-![](./img/play1.png)
+![](img/play1.png)
 
 
 
@@ -26,13 +26,13 @@ On top the **progress bar** shows two markers – inverse color for **base loop*
 
 In this section we see number of bars for each loop and decibels level for each loop.
 
-![](./img/play2.png)
+![](img/play2.png)
 
 ## Song menu, section for songs
 
 In song menu songs may be scrolled, cleared, loaded, saved, deleted.
 
-![](./img/song1.png)
+![](img/song1.png)
 
 
 ## Song menu, section for drum configuration
@@ -40,14 +40,14 @@ In song menu songs may be scrolled, cleared, loaded, saved, deleted.
 Another section of song menu allows to change drum configuration (e.g. Disco, Blues,).
 
 
-![](./img/song1.png)
+![](img/song1.png)
 
 
 ## Service menu, section for re-start
 
 This section is to provide information and restart.
 
-![](./img/serv1.png)
+![](img/serv1.png)
 
 
 ## Service menu, section for drum parameters
@@ -55,13 +55,13 @@ This section is to provide information and restart.
 This section is to change volume and randomness of drum. Additionally, it allows to change drum type – this will make an empty song with selected drum type.
 
 
-![](./img/serv2.png)
+![](img/serv2.png)
 
 
 ## **ALSA control**
 
 
-![](./img/alsamixer.png)
+![](img/alsamixer.png)
 
 
 

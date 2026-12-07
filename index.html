@@ -26,7 +26,7 @@
             <a href="log.txt">Current log</a><br>
         </td>
         <td style="width: 33%;">
-            <a href="main.ini">Default settings</a><br>
+            <a href="config/default.ini">Default settings</a><br>
         </td>
         <td style="width: 33%;">
             <a href="html/pepelats.html">User guide</a><br>
@@ -45,8 +45,9 @@
         <label for="dropList">Edit file:</label>
         <select id="dropList" name="dropList" style="font-size:0.5em" onchange="loadFile()">
             <option value="">Select file...</option>
-            <option value="user.ini">User settings</option>
-            <option value="license.ini">User license</option>
+            <option value="config/user.ini">User settings</option>
+            <option value="config/license.ini">User license</option>
+            <option value="kbd_midi.sh">Keyboard MIDI</option>
         </select>
         <button id="saveButton" type="button" onclick="saveFile()" style="font-size:0.5em">Save File</button>
         <label for="fileContent"></label>

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 
 os=$(uname -s)
 echo "$os"
@@ -10,18 +10,21 @@ for pid in $(pgrep -f "loop.sh"); do
   fi
 done
 
+# create MIDI port 'kbd_midi'
+./kbd_midi.sh
+
 pkill -9 main.bin 2>/dev/null
 pkill -9 python3 2>/dev/null
 
 mkdir -p ~/save_song
 cd "$(dirname "$0")" || exit 1
 
-if [ ! -f ./license.ini ]; then
-  echo -e "\n\n owner: myname@mail.com\n\n license: 01-23-45-67-89-ab-cd-ef\n\n" > ./license.ini
+if [ ! -f ./config/license.ini ]; then
+  echo -e "\nowner: myname@mail.com\nlicense: 01-23-45-67-89-ab-cd-ef\n" > ./config/license.ini
 fi
 
-if [ ! -f ./user.ini ]; then
-  echo -e "\n\n" > ./user.ini
+if [ ! -f ./config/user.ini ]; then
+  echo -e "\n\n" > ./config/user.ini
 fi
 
 [ -f log.txt ] && cat log.txt >> old.txt && echo "" > log.txt
