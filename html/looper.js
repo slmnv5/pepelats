@@ -1,12 +1,12 @@
 "use strict";
 
 const SCR_COLS = 30;
-const BW_S = '<span style="color: black; background-color: rgb(200, 200, 200);">';
-const BY_S = '<span style="color: black; background-color: yellow;">';
-const END_S = "</span>";
+const _BW = '<span style="color: black; background-color: white;">';
+const _BY = '<span style="color: black; background-color: yellow;">';
+const _END = "</span>";
 
-const RED_P = '<p style="color: rgb(250, 30, 30);">';
-const GREEN_P = '<p style="color: rgb(30, 250, 30);">';
+const RED_P = '<p style="color: red;">';
+const GREEN_P = '<p style="color: green;">';
 const YELLOW_P = '<p style="color: yellow;">';
 
 let ERR_COUNT = 0;
@@ -19,7 +19,7 @@ const SCR_INFO = {
     sleep_tm: 1
 };
 
-function escapeHtml(str) {
+function escapeHtmlCode(str) {
     return str
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -41,19 +41,19 @@ function getHeaderHtml(s, first_pos, longest_pos, showLongest) {
     const p2 = showLongest ? toColIndex(longest_pos) : -1;
 
     if (p2 < 0 || p1 === p2) {
-        return `<p>${escapeHtml(s.slice(0, p1))}${BW_S}${escapeHtml(s[p1])}${END_S}${escapeHtml(s.slice(p1 + 1))}</p>`;
+        return `<p>${s.slice(0, p1)}${_BW}${s[p1]}${_END}${s.slice(p1 + 1)}</p>`;
     }
     if (p2 < p1) {
         return (
-            `<p>${escapeHtml(s.slice(0, p2))}${BY_S}${escapeHtml(s[p2])}${END_S}` +
-            `${escapeHtml(s.slice(p2 + 1, p1))}${BW_S}${escapeHtml(s[p1])}${END_S}` +
-            `${escapeHtml(s.slice(p1 + 1))}</p>`
+            `<p>${s.slice(0, p2)}${_BY}${s[p2]}${_END}` +
+            `${s.slice(p2 + 1, p1)}${_BW}${s[p1]}${_END}` +
+            `${s.slice(p1 + 1)}</p>`
         );
     }
     return (
-        `<p>${escapeHtml(s.slice(0, p1))}${BW_S}${escapeHtml(s[p1])}${END_S}` +
-        `${escapeHtml(s.slice(p1 + 1, p2))}${BY_S}${escapeHtml(s[p2])}${END_S}` +
-        `${escapeHtml(s.slice(p2 + 1))}</p>`
+        `<p>${s.slice(0, p1)}${_BW}${s[p1]}${_END}` +
+        `${s.slice(p1 + 1, p2)}${_BY}${s[p2]}${_END}` +
+        `${s.slice(p2 + 1)}</p>`
     );
 }
 
@@ -62,13 +62,12 @@ function getContentHtml(content, is_rec) {
     let result = "";
     for (const line of content.split("\n")) {
         if (!line) continue;
-        const safeLine = escapeHtml(line);
         if (line[0] === "*") {
-            result += (is_rec > 0 ? RED_P : GREEN_P) + safeLine + "</p>";
+            result += (is_rec > 0 ? RED_P : GREEN_P) + line + "</p>";
         } else if (line[0] === ">") {
-            result += YELLOW_P + safeLine + "</p>";
+            result += YELLOW_P + line + "</p>";
         } else {
-            result += "<p>" + safeLine + "</p>";
+            result += "<p>" + line + "</p>";
         }
     }
     return result;
@@ -121,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
         SCR_INFO.longest_pos = freshData.longest_pos;
 
         DESCRIPTION.textContent = freshData.description ?? "";
-        CONTENT.innerHTML = getContentHtml(freshData.content, SCR_INFO.is_rec);
+        CONTENT.innerHTML = getContentHtml(escapeHtmlCode(freshData.content), SCR_INFO.is_rec);
         HEADER_TEXT = padCenter(freshData.header ?? "", SCR_COLS);
     };
 
