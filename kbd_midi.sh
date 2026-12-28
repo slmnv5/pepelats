@@ -1,10 +1,19 @@
 #!/bin/bash
 
-# Usage:
-# --keys - button names to send note ON when pressed and note OFF when released
-# --values - MIDI notes to send, numbers of values and keys must be equal
+os=$(uname -s)
+
+if [[ "$os" != *Linux* ]]; then
+    echo "Unsupported OS: $os"
+    exit 1
+fi
+
+arch=$(uname -m)
+target_file="kbd_midi_${arch}.bin"
+
+
 # Uncomment the line below and change keys / values if needed. Port name: 'kbd_midi'
 
-#./bindr/kbd_midi_aarch64.bin --keys 1,2,3,4,q,w --values 60,62,64,65,12,13
+./bindir/"$target_file" --keys 1,2,3,4,q,w --values 60,62,64,65,12,13 &
+
 
 
