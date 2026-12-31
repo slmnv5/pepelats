@@ -36,9 +36,9 @@ function toColIndex(pos) {
     return Math.min(Math.max(0, Math.floor(SCR_COLS * pos)), SCR_COLS - 1);
 }
 
-function getHeaderHtml(s, first_pos, longest_pos, showLongest) {
+function getHeaderHtml(s, first_pos, longest_pos, show_longest) {
     const p1 = toColIndex(first_pos);
-    const p2 = showLongest ? toColIndex(longest_pos) : -1;
+    const p2 = show_longest ? toColIndex(longest_pos) : -1;
 
     if (p2 < 0 || p1 === p2) {
         return `<p>${s.slice(0, p1)}${_BW}${s[p1]}${_END}${s.slice(p1 + 1)}</p>`;
@@ -58,13 +58,12 @@ function getHeaderHtml(s, first_pos, longest_pos, showLongest) {
 }
 
 function getContentHtml(content, is_rec) {
-    if (!content) return "";
     let result = "";
     for (const line of content.split("\n")) {
         if (!line) continue;
         if (line[0] === "*") {
             result += (is_rec > 0 ? RED_P : GREEN_P) + line + "</p>";
-        } else if (line[0] === ">") {
+        } else if (line[0] === "=") {
             result += YELLOW_P + line + "</p>";
         } else {
             result += "<p>" + line + "</p>";
