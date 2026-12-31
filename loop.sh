@@ -24,11 +24,11 @@ pkill -9 kbd_midi 2>/dev/null
 
 if [ -f ./main.dist/main.bin ]; then
   RUN_CMD="./main.dist/main.bin $*"
-  export KILL_CMD="pkill -9 main.bin"
+  KILL_CMD="pkill -9 main.bin"
 else
   RUN_CMD="python3 ./src/main.py $*"
-  PYTHONPATH="$(python3 -m site --user-site):${PYTHONPATH}"
-  export KILL_CMD="pkill -9 python3"
+  export PYTHONPATH="$(python3 -m site --user-site):${PYTHONPATH}"
+  KILL_CMD="pkill -9 python3"
 fi
 
 LOG="yes"

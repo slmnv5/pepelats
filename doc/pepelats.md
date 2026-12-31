@@ -6,21 +6,21 @@
   password). Assign host name (example: loop).
 - Connect keyboard and HDMI display or, better, connect via SSH from another computer and run below command to install
   looper.
-  The script will download `pepelats.zip`, install to `~/pepe/` directory, append startup command to `~/.profile`
+  This will download `pepelats.zip`, install to `~/pepe/` directory, append startup command to `~/.profile`
 
 ```bash
 wget -qO- https://github.com/slmnv5/pepelats/releases/latest/download/install.sh | bash
 ```
 
-- Connect your MIDI controller and make sure it's name (or part of name) is listed in user.ini file.
-- Also check that MIDI controller notes are listed in user.ini
-- If your MIDI controller uses Bluetooth you need to run few commands on Raspberry Pi to connect it.
-- You may use computer keyboard instead of MIDI controller as described below. Do this for quick start and leave MIDI
-  configuration for later especially if your controller uses Bluetooth.
-- Check log file for any errors related to MIDI or Audio. You may do this on the application [main page](../index.html).
+### Connections
+- Connect your USB Audio device, it may be cheap USB audio dongle or USB headset. 
+- Connect your MIDI controller. It's name (or part of name) and sent notes must be in 'user.ini' file (below).
+- If your MIDI controller uses Bluetooth you need to run commands on Raspberry Pi to connect it. 
+Use computer keyboard instead of MIDI controller as described below. Do this for quick start and leave MIDI
+configuration for later especially if controller uses Bluetooth.
+
 
 ### Important files you may view / edit from main page
-
 - log.txt – log file for current session
 - old.txt – log that keeps about 1000 lines from past sessions
 - config/default.ini – default configuration, serves as an example
@@ -28,24 +28,24 @@ wget -qO- https://github.com/slmnv5/pepelats/releases/latest/download/install.sh
 - config/license.ini – valid license allows saving files and using all drum types.
 
 ### Important directories
-
 - ~/save_song – directory where song files are saved
 - ./config – directory with configurations for user, drums and menus
 
-## Configuration details
+## Configuration files
 
 All configurations are saved in two files:
 
 - [default.ini](../config/default.ini) - contains all default configurations and comments explaining each option
 - user.ini - user configuration, initially empty, edit this file to change defaults.
 
-### Configurations for Audio and MIDI
+### Audio and MIDI
 
 - audio_names – list of names (or part of names) of audio devices, case-sensitive. First found will be used. If none is
-  found looper will log errors and restart in short time.
+  found looper will log error and restart in short time.
 - midi_in_names – list of names (or part of names) for MIDI input controls, case-sensitive. First found will be used. If
-  none is found looper will log errors and restart in short time.
-- midi_values – MIDI notes (or CC) numbers that MIDI device sends. This is list of integer values from 0 to 127.
+  none is found looper will log error and restart in short time.
+- midi_values – MIDI notes (or CC) numbers that MIDI device sends. This is list of integer values from 0 to 127. 
+Notes in this list will represent buttons A, B, C ... and looper will react only on these notes.
 
 ### Checking errors and correcting configurations
 
@@ -159,9 +159,7 @@ Looper has a drum machine that may use different drums:
 - Style drum – using text patterns – with drum names, steps and accents.
 - Euclid drum - using Euclid algorithm to generate random sequences played by Style drum. 
 - Midi drum – using text file configurations to send MIDI commands (volume, beat change, break, etc.)
-- Pedal drum - very similar to Midi drum but used for primitive drums without clock sync. 
-  Sync is done by BPM message and start/stop via BAR message.
-
+  
 ### Drum beats and breaks, random variations
 
 There are two modes for drums – beat and break. They implemented differently.
@@ -170,13 +168,12 @@ There are two modes for drums – beat and break. They implemented differently.
   otherwise it is used for beats. If nothing is found for breaks, this feature does not work.
 - Loop drum mutes some loops to play variations and breaks. Loops from the end are used for breaks. If song part does not 
   have enough loops for breaks this feature does not work.
-- Midi and Pedal drum use message configuration for this.
+- Midi drum use message configuration for this that may include random functions.
 
 Drum has randomness parameter saved with the song. If this parameter = 0.5 then there is
 50% chance that drum pattern will be randomized at the start of a bar. For new song this parameter = 0.1
 If there is only one pattern for Style drum or if there are not enough loops for Loop drum this feature does not work.
 
-In Midi and Pedal drum use MIDI messages for this.
 
 ## Style drum
 
@@ -210,22 +207,14 @@ Four numbers (from 1 to 9) are used to describe this drum. These numbers and the
 To fully utilize breaks and random variations features the song part needs to record sufficiently many loops. Thus, for
 example, if song part has only one loop the drum will work but drum breaks and random variations will not work.
 
-## Midi and Pedal drum
+## Midi drum
 
-These drums send MIDI messages to external drum machine to synchronize it with the looper, change drum volume, etc.
-Messages are defined in configuration INI file.
+It sends MIDI messages to external drum machine to synchronize it with the looper, change drum volume, etc.
+Messages are defined in configuration INI file. There is no clock sync. Instead, custom messages to set BPM
+and mark the start of a bar are used.
+Namely, the **bpm_msg** is used to set BPM. To correct drift it uses **bar_msg**.
 
-The difference between them is simple: Midi drums use clock synchronization.
-Midi drums must have start_msg and stop messages to be standard: '[0xFA]' and '[0xFC]'
-
-Pedal drums, most of the time, do not have clock sync. They use custom messages to set BPM, start and stop them.
-Namely, the **bpm_msg** is used to set BPM. Thus, VALETON guitar pedal has special CC to seat BPM.
-To correct drift Pedal drum uses **bar_msg** to start and stop at start of bar.
-
-Midi drum examples:
-  - [ClockSync.ini](../config/drum/midi/ClockSync.ini) – Funk Box IOS application, uses MIDI clock to sync.
-
-Pedal drum examples:
+Examples:
 - [ValGP-100.ini](../config/drum/midi/ValGP100.ini) - Valeton GP100 guitar pedal with drums.
 - [MidiFire.ini](../config/drum/midi/MidiFire.ini) – MidiFire IOS application that sets dynamic MIDI clock and can
   control other IOS drum applications.
@@ -250,13 +239,10 @@ Message must be one of two types (both, decimal and hexadecimal numbers may be u
 - list of integers: [0xB0, 42, 127]
 - list of lists of integers: [[0xB0, 42, 127], [0xB0, 41, 127]]
 
-MIDI drum will ignore start_msg, stop_msg and bpm_msg as these three are covered by MIDI clock standard.
-
-
 
 ### Variables and calculations in MIDI messages
 
-There are variables that link messages to looper's state:
+There are three state variables that link messages to looper's state:
 - **BPM** (ex. 123.89) - beats per minute
 - **COUNT** (ex. 25) - count of bars since start of current pattern
 - **VOLUME** (ex. 0.85) - drum volume form 0.0 to 1.0
@@ -264,7 +250,7 @@ There are variables that link messages to looper's state:
 Messages may be constant or may be calculated right before sending.
 Calculations may use:
 
-- Three variables
+- Three state variables.
 - Function: min, max, round, randint, choice, bpm_to_list
 - Operators: +, -, %
 - Logical if: 'A if X else B'
