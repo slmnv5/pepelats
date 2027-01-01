@@ -20,7 +20,7 @@ pkill -9 kbd_midi 2>/dev/null
 # optinal use keybord as MIDI, port name 'kbd_midi'
 ./kbd_midi.sh
 # prepare config files, logs
-./do_config.sh "$*"
+./prepare.sh "$*"
 
 if [ -f ./main.dist/main.bin ]; then
   RUN_CMD="./main.dist/main.bin $*"
